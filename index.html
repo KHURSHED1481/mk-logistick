@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini App Starter</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:16px }
+    h1 { font-size: 20px; margin: 0 0 12px }
+    .card { border:1px solid #e3e3e3; border-radius:12px; padding:16px; margin:12px 0 }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+    button { padding:12px 14px; border:0; border-radius:10px; cursor:pointer; background:#efefef }
+    footer { opacity:.7; margin-top:20px; font-size:12px }
+  </style>
+</head>
+<body>
+  <h1>Салом, <span id="name">дӯст</span> 👋</h1>
+  <p>Ин намунаи оддии Telegram Mini App аст. Тугмаҳоро санҷед.</p>
+
+  <div class="card">
+    <b>В Китае</b>
+    <div class="row">
+      <button onclick="notify('ожидание')">Ожидание: 0</button>
+      <button onclick="notify('получен')">Получен: 0</button>
+      <button onclick="notify('в пути')">В пути: 0</button>
+      <button onclick="notify('граница')">Граница: 0</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>В Таджикистане</b>
+    <div class="row">
+      <button onclick="notify('склад')">Склад: 7</button>
+      <button onclick="notify('оплата')">Оплата</button>
+      <button onclick="notify('заявка')">Заявка</button>
+      <button onclick="notify('доставка')">Доставка</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>Адрес</b>
+    <div class="row">
+      <button onclick="openLink('https://t.me/')">Получить адрес</button>
+    </div>
+  </div>
+
+  <footer>Telegram Mini App • Статическая страница (HTML+JS)</footer>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.MainButton.setText('Закрыть');
+    tg.MainButton.show();
+    tg.onEvent('mainButtonClicked', () => tg.close());
+
+    // Имя пользователя (если открыт внутри Telegram)
+    try {
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) document.getElementById('name').innerText = user.first_name;
+    } catch(e){}
+
+    function notify(section){
+      tg.HapticFeedback.impactOccurred('light');
+      tg.showPopup({title:'Окей', message:'Раздел: ' + section, buttons:[{type:'close'}]});
+    }
+    function openLink(url){ tg.openLink(url); }
+  </script>
+</body>
+</html>
